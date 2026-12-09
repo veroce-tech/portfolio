@@ -1,0 +1,21 @@
+# syntax=docker/dockerfile:1
+ARG NODE_VERSION=26.14.0
+FROM node:${NODE_VERSION}-alpine
+
+ARG PNPM_VERSION=12.25.1
+RUN npm install -g pnpm@${PNPM_VERSION}
+
+# frontend setup
+WORKDIR /app
+
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY backend/package.json ./backend/
+COPY frontend/package.json ./frontend/
+
+RUN --mount=type=cache,target=/pnpm/store \
+    pnpm install --frozen-lockfile --filter frontend... --store-dir /pnpm/store
+
+# Source arrives via the bind mount in docker-compose.yml; no COPY needed for development.
+WORKDIR /app/frontend
+EXPOSE 5173
+CMD ["pnpm", "dev", "--host", "0.0.0.0", "--port", "5173"]

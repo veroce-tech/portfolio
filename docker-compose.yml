@@ -1,0 +1,17 @@
+x-build-args: &build-args
+  NODE_VERSION: "26.14.0"
+  PNPM_VERSION: "12.25.1"
+
+services:
+  frontend:
+    container_name: portfolio_frontend
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile.dev
+      args: &build-args
+    ports:
+      - 127.0.0.1:4173:5173
+    volumes:
+      - ./fronted:/app/frontend/
+      - ./app/frontend/node_modules
+    restart: unless-stopped

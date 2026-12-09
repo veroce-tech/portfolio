@@ -1,0 +1,20 @@
+# --- Dependencies ---
+node_modules/
+.pnpm-store/
+
+# --- Build Artifacts & Caches ---
+dist/
+build/
+.vite/
+.cache/
+coverage/
+*.tsbuildinfo
+
+# --- Environment Variables ---
+.env
+.env.*
+!.env.example
+
+# --- Logs & Operating System Files ---
+*.log
+.DS_Store
