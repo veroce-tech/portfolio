@@ -63,8 +63,9 @@
   --color-text-tertiary: #6e6c67;
 
   /* Animations */
-  --animate-curtain-up: curtain-up 1.5s cubic-bezier(0.25, 0.92, 0.45, 1) 250ms
-    forwards;
+  --animate-curtain-up: curtain-up 1.5s cubic-bezier(0.25, 0.9, 0.45, 1.05)
+    250ms forwards;
+  --animate-fade-in: fade-in 0.5s ease-out 1.7s both;
 
   @keyframes curtain-up {
     0% {
@@ -72,6 +73,15 @@
     }
     100% {
       transform: translate3d(0, -100%, 0);
+    }
+  }
+
+  @keyframes fade-in {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
     }
   }
 }
