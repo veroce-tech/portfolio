@@ -45,6 +45,7 @@
   --font-inter: "Inter", system-ui, -apple-system, sans-serif;
   --font-google: "Google Sans Flex", system-ui, -apple-system, sans-serif;
   --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-manrope: "Manrope", system-ui, -apple-system, sans-serif;
 
   /* Colors */
   --color-default-white: #e7e7e2;
@@ -63,9 +64,10 @@
   --color-text-tertiary: #6e6c67;
 
   /* Animations */
-  --animate-curtain-up: curtain-up 1.5s cubic-bezier(0.25, 0.9, 0.45, 1.05)
+  --animate-curtain-up: curtain-up 1.6s cubic-bezier(0.25, 0.9, 0.45, 1.05)
     250ms forwards;
-  --animate-fade-in: fade-in 0.5s ease-out 1.7s both;
+  --animate-letter-reveal: letter-reveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fade-in: fade-in 0.5s ease-out 1.6s both;
 
   @keyframes curtain-up {
     0% {
@@ -84,6 +86,15 @@
       opacity: 1;
     }
   }
+
+  @keyframes letter-reveal {
+    0% {
+      transform: translate3d(0, 110%, 0);
+    }
+    100% {
+      transform: translate3d(0, 0%, 0);
+    }
+  }
 }
 
 @layer base {
@@ -97,7 +108,7 @@
   }
 
   body {
-    font-family: var(--font-inter);
+    font-family: var(--font-manrope);
     letter-spacing: -0.02rem;
     font-optical-sizing: auto;
     text-rendering: optimizeLegibility;
