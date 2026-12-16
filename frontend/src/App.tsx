@@ -15,10 +15,10 @@ function App() {
       </svg>
 
       <div id="hero-section">
-        <div className="min-h-[8dvh]">
+        <div className="min-h-[10dvh]">
           <NavBar />
         </div>
-        <div className="min-h-[92dvh]">
+        <div className="min-h-[90dvh]">
           <HeroSection />
         </div>
       </div>

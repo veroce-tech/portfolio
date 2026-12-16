@@ -66,8 +66,9 @@
   /* Animations */
   --animate-curtain-up: curtain-up 1.6s cubic-bezier(0.25, 0.9, 0.45, 1.05)
     250ms forwards;
-  --animate-letter-reveal: letter-reveal 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-fade-in: fade-in 0.5s ease-out 1.6s both;
+  --animate-letter-reveal: letter-reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-button-fill: button-fill 1s cubic-bezier(0.77, 0, 0.175, 1) both;
 
   @keyframes curtain-up {
     0% {
@@ -90,6 +91,15 @@
   @keyframes letter-reveal {
     0% {
       transform: translate3d(0, 110%, 0);
+    }
+    100% {
+      transform: translate3d(0, 0%, 0);
+    }
+  }
+
+  @keyframes button-fill {
+    0% {
+      transform: translate3d(0, 100%, 0);
     }
     100% {
       transform: translate3d(0, 0%, 0);
