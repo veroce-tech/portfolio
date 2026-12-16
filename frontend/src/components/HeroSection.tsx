@@ -1,67 +1,64 @@
 import wideArrow from "../assets/wide_arrow.svg"
 import blackImage from "../assets/image_black.jpeg"
 
+const STAGGER_MS = 35
+const INITIAL_DELAY_MS = 1300
+const SHORT_MONTHS = [
+  "JAN",
+  "FEB",
+  "MAR",
+  "APR",
+  "MAY",
+  "JUN",
+  "JUL",
+  "AUG",
+  "SEP",
+  "OCT",
+  "NOV",
+  "DEC",
+]
+
+function formattedDate(date: Date = new Date()): string {
+  const month = SHORT_MONTHS[date.getMonth()]
+  const year = date.getFullYear().toString().slice(-2)
+  return `${month}'${year}`
+}
+
 export default function HeroSection() {
   const name = "MIRZA ABDUR RAHMAN"
   const [first, ...rest] = name.toUpperCase().split(" ")
   let charIndex = 0
 
-  const SHORT_MONTHS = [
-    "JAN",
-    "FEB",
-    "MAR",
-    "APR",
-    "MAY",
-    "JUN",
-    "JUL",
-    "AUG",
-    "SEP",
-    "OCT",
-    "NOV",
-    "DEC",
-  ]
+  const renderWord = (word: string, key: string) => (
+    <span key={key} className="inline-flex whitespace-nowrap">
+      {word.split("").map((char) => {
+        const currentIndex = charIndex
+        const delay = INITIAL_DELAY_MS + currentIndex * STAGGER_MS
+        charIndex += 1
 
-  function formattedDate(date: Date = new Date()): string {
-    const month = SHORT_MONTHS[date.getMonth()]
-    const year = date.getFullYear().toString().slice(-2)
-    return `${month}'${year}`
-  }
-
-  const renderWord = (word: string, key: string) => {
-    const staggerMs = 35
-    const initialDelayMs = 1300
-
-    return (
-      <span key={key} className="inline-flex whitespace-nowrap">
-        {word.split("").map((char) => {
-          const currentIndex = charIndex
-          const delay = initialDelayMs + currentIndex * staggerMs
-          charIndex += 1
-
-          return (
+        return (
+          <span
+            key={currentIndex}
+            aria-hidden="true"
+            className="inline-block overflow-hidden pb-[0.08em] leading-[1.05em]"
+          >
             <span
-              key={currentIndex}
-              aria-hidden="true"
-              className="inline-block overflow-hidden leading-[1.05em] pb-[0.08em]"
+              style={{ animationDelay: `${delay}ms` }}
+              className="animate-letter-reveal inline-flex leading-none text-primary-on-white will-change-transform"
             >
-              <span
-                style={{ animationDelay: `${delay}ms` }}
-                className="inline-flex text-primary-on-white animate-letter-reveal will-change-transform leading-none"
-              >
-                {char}
-              </span>
+              {char}
             </span>
-          )
-        })}
-      </span>
-    )
-  }
+          </span>
+        )
+      })}
+    </span>
+  )
 
   return (
-    <section className="grid grid-rows-[30%_70%] min-h-[90dvh]">
+    <section className="grid min-h-[90dvh] grid-rows-[30%_70%]">
       <h1
         aria-label={name}
-        className="flex flex-wrap justify-center place-items-start content-center gap-x-[0.3em] text-[5.5rem] font-semibold sm:text-[5.5rem] md:text-[6rem] lg:text-[6.5rem] tracking-tight font-manrope text-primary-on-white"
+        className="font-manrope flex flex-wrap content-center place-items-start justify-center gap-x-[0.3em] text-[5.5rem] font-semibold tracking-tight text-primary-on-white sm:text-[5.5rem] md:text-[6rem] lg:text-[6.5rem]"
       >
         {renderWord(first, "first")}
 
@@ -69,35 +66,40 @@ export default function HeroSection() {
           {rest.map((word, index) => renderWord(word, `rest-${index}`))}
         </span>
       </h1>
-      <div className="grid grid-cols-3 py-5 px-10">
-        <div className="flex flex-col justify-center items-start gap-8">
+
+      <div className="grid grid-cols-3 px-10 py-5">
+        <div className="flex flex-col items-start justify-center gap-8">
           <img className="w-5 leading-none" src={wideArrow} alt="" />
-          <p className="text-secondary-on-white [word-spacing:0.25em] text-[0.95rem] sm:text-[0.95rem] md:text-[1.05rem] lg:text-[1.15rem] leading-tight w-80">
+          <p className="w-80 text-[0.95rem] leading-tight text-secondary-on-white [word-spacing:0.25em] sm:text-[0.95rem] md:text-[1.05rem] lg:text-[1.15rem]">
             I build fast, modern websites optimized for performance and security
             that help businesses grow.
           </p>
-          <button className="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-secondary px-6 py-4 text-[1rem] font-semibold text-default-white hover:cursor-pointer sm:text-[1rem] md:text-[1.15rem] lg:text-[1.25rem]">
+          <button className="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-secondary px-8 py-6 text-[1rem] font-semibold text-default-white hover:cursor-pointer sm:text-[1rem] md:text-[1.15rem] lg:text-[1.25rem]">
             <span
               aria-hidden="true"
-              className="absolute pointer-events-none inset-0 block z-10 bg-tertiary rounded-t-[15rem] duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] translate-y-full transition-[transform,border-radius] group-hover:rounded-none group-hover:translate-y-0"
+              className="pointer-events-none absolute inset-0 z-10 block translate-y-full rounded-t-[15rem] bg-tertiary transition-[transform,border-radius] duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] group-hover:translate-y-0 group-hover:rounded-none"
             />
-            <span className="block z-20 [text-shadow:0_1.2em_0_currentColor] ease-[cubic-bezier(0.77,0,0.175,1)] duration-500 transition-transform group-hover:translate-y-[-1.2em] overflow-hidden">
-              CONTACT ↗
+            <span className="relative z-20 block overflow-hidden leading-none">
+              <span className="block [text-shadow:0_1.2em_0_currentColor] transition-transform duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] group-hover:-translate-y-[1.2em]">
+                CONTACT ↗
+              </span>
             </span>
           </button>
         </div>
-        <div className="flex flex-col justify-center items-center">
+
+        <div className="flex flex-col items-center justify-center">
           <img
             className="w-60 rounded-lg"
             src={blackImage}
             alt="black-white art"
           />
         </div>
-        <div className="flex flex-col justify-end items-end p-4">
-          <p className="font-mono text-secondary-on-white leading-none">
+
+        <div className="flex flex-col items-end justify-end p-4">
+          <p className="font-mono leading-none text-secondary-on-white">
             AVAILABLE FOR WORK
           </p>
-          <h2 className="text-secondary font-semibold leading-none gap-0 text-[3.75rem] sm:text-[4.25rem] md:text-[4.75rem] lg:text-[5rem]">
+          <h2 className="text-[3.75rem] leading-none font-semibold text-secondary sm:text-[4.25rem] md:text-[4.75rem] lg:text-[5rem]">
             {formattedDate()}
           </h2>
         </div>
