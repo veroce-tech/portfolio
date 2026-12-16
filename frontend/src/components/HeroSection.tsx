@@ -1,6 +1,8 @@
 import wideArrow from "../assets/wide_arrow.svg"
 import blackImage from "../assets/image_black.jpeg"
 
+const NAME = "MIRZA ABDUR RAHMAN"
+const [FIRST_WORD, ...REST_WORDS] = NAME.toUpperCase().split(" ")
 const STAGGER_MS = 35
 const INITIAL_DELAY_MS = 1300
 const SHORT_MONTHS = [
@@ -25,8 +27,6 @@ function formattedDate(date: Date = new Date()): string {
 }
 
 export default function HeroSection() {
-  const name = "MIRZA ABDUR RAHMAN"
-  const [first, ...rest] = name.toUpperCase().split(" ")
   let charIndex = 0
 
   const renderWord = (word: string, key: string) => (
@@ -57,13 +57,13 @@ export default function HeroSection() {
   return (
     <section className="grid min-h-[90dvh] grid-rows-[30%_70%]">
       <h1
-        aria-label={name}
+        aria-label={NAME}
         className="font-manrope flex flex-wrap content-center place-items-start justify-center gap-x-[0.3em] text-[5.5rem] font-semibold tracking-tight text-primary-on-white sm:text-[5.5rem] md:text-[6rem] lg:text-[6.5rem]"
       >
-        {renderWord(first, "first")}
+        {renderWord(FIRST_WORD, "first")}
 
         <span className="inline-flex flex-wrap justify-center gap-x-[0.4em]">
-          {rest.map((word, index) => renderWord(word, `rest-${index}`))}
+          {REST_WORDS.map((word, index) => renderWord(word, `rest-${index}`))}
         </span>
       </h1>
 
@@ -74,13 +74,13 @@ export default function HeroSection() {
             I build fast, modern websites optimized for performance and security
             that help businesses grow.
           </p>
-          <button className="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-secondary px-8 py-6 text-[1rem] font-semibold text-default-white hover:cursor-pointer sm:text-[1rem] md:text-[1.15rem] lg:text-[1.25rem]">
+          <button className="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-secondary px-7 py-5 text-[1rem] font-semibold text-default-white hover:cursor-pointer sm:text-[1rem] md:text-[1.15rem] lg:text-[1.25rem]">
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-10 block translate-y-full rounded-t-[15rem] bg-tertiary transition-[transform,border-radius] duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] group-hover:translate-y-0 group-hover:rounded-none"
+              className="pointer-events-none absolute inset-0 z-10 block translate-y-full [clip-path:inset(0_round_15rem_15rem_0_0)] bg-tertiary transition-[transform,clip-path] duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] will-change-transform group-hover:translate-y-0 group-hover:[clip-path:inset(0_round_0rem)]"
             />
-            <span className="relative z-20 block overflow-hidden leading-none">
-              <span className="block [text-shadow:0_1.2em_0_currentColor] transition-transform duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] group-hover:-translate-y-[1.2em]">
+            <span className="relative z-20 block overflow-hidden leading-[1.35]">
+              <span className="block [text-shadow:0_1.35em_0_currentColor] transition-transform duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] will-change-transform group-hover:translate-y-[-1.35em]">
                 CONTACT ↗
               </span>
             </span>
