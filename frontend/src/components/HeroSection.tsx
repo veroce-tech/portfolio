@@ -74,6 +74,14 @@ export default function HeroSection() {
             I build fast, modern websites optimized for performance and security
             that help businesses grow.
           </p>
+          <button className="group relative pointer-events-auto cursor-pointer flex justify-center items-center bg-secondary rounded-full overflow-hidden">
+            <span className="absolute z-10 inset-0 overflow-hidden">
+              <span className="block relative -bottom-full h-full w-full bg-tertiary rounded-t-[15rem] group-hover:animate-button-fill" />
+            </span>
+            <span className="relative z-20 font-semibold text-[1.25rem] text-default-white px-5 py-[1.5rem]">
+              CONTACT ↗
+            </span>
+          </button>
         </div>
         <div className="flex flex-col items-center justify-center">
           <img
