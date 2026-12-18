@@ -74,12 +74,23 @@ export default function HeroSection() {
             I build fast, modern websites optimized for performance and security
             that help businesses grow.
           </p>
-          <button className="group pointer-events-auto relative flex cursor-pointer items-center justify-center overflow-hidden rounded-full bg-secondary">
-            <span className="absolute inset-0 z-10 overflow-hidden">
-              <span className="block relative z-10 h-full w-full bg-tertiary -bottom-full group-hover:animate-button-fill" />
+          <button className="group pointer-events-auto relative flex cursor-pointer items-center justify-center overflow-hidden rounded-full bg-secondary px-7 py-5 text-[1.25rem] font-semibold text-default-white">
+            <span className="pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-full">
+              <span
+                id="colored-span"
+                className="block h-full w-full translate-y-full rounded-t-[15rem] bg-tertiary transition-all duration-700 ease-[cubic-bezier(0.77,0,0.175,1)] group-hover:translate-y-0 group-hover:rounded-t-none"
+              />
             </span>
-            <span className="relative z-20 px-7 py-5 text-[1.25rem] font-semibold text-default-white">
-              CONTACT ↗
+
+            <span className="relative z-20 block overflow-hidden">
+              <span
+                data-after="CONTACT ↗"
+                className="block after:absolute after:left-0 after:block after:translate-y-0 after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.77,0,0.175,1)] after:content-[attr(data-after)] group-hover:after:-translate-y-full"
+              >
+                <span className="block transition-transform duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] group-hover:-translate-y-full">
+                  CONTACT ↗
+                </span>
+              </span>
             </span>
           </button>
         </div>
