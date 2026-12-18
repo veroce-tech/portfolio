@@ -75,8 +75,8 @@ export default function HeroSection() {
             that help businesses grow.
           </p>
           <button className="group pointer-events-auto relative flex cursor-pointer items-center justify-center overflow-hidden rounded-full bg-secondary">
-            <span className="absolute inset-0 z-10 overflow-hidden rounded-[9999px/15rem]">
-              <span className="relative -bottom-full block h-full w-full bg-tertiary will-change-[transform,border-radius] group-hover:animate-button-fill" />
+            <span className="absolute inset-0 z-10 overflow-hidden">
+              <span className="block relative z-10 h-full w-full bg-tertiary -bottom-full group-hover:animate-button-fill" />
             </span>
             <span className="relative z-20 px-7 py-5 text-[1.25rem] font-semibold text-default-white">
               CONTACT ↗
