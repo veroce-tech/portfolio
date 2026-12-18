@@ -74,19 +74,7 @@ export default function HeroSection() {
             I build fast, modern websites optimized for performance and security
             that help businesses grow.
           </p>
-          <button className="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-secondary px-7 py-5 text-[1rem] font-semibold text-default-white hover:cursor-pointer sm:text-[1rem] md:text-[1.15rem] lg:text-[1.25rem]">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-10 block translate-y-full [clip-path:inset(0_round_15rem_15rem_0_0)] bg-tertiary transition-[transform,clip-path] duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] will-change-transform group-hover:translate-y-0 group-hover:[clip-path:inset(0_round_0rem)]"
-            />
-            <span className="relative z-20 block overflow-hidden leading-[1.35]">
-              <span className="block [text-shadow:0_1.35em_0_currentColor] transition-transform duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] will-change-transform group-hover:translate-y-[-1.35em]">
-                CONTACT ↗
-              </span>
-            </span>
-          </button>
         </div>
-
         <div className="flex flex-col items-center justify-center">
           <img
             className="w-60 rounded-lg"
