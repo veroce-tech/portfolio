@@ -68,31 +68,36 @@ export default function HeroSection() {
       </h1>
 
       <div className="grid grid-cols-3 px-10 py-5">
-        <div className="flex flex-col items-start justify-center gap-8">
+        <div className="flex flex-col items-start justify-center gap-18">
           <img className="w-5 leading-none" src={wideArrow} alt="" />
-          <p className="w-80 text-[0.95rem] leading-tight text-secondary-on-white [word-spacing:0.25em] sm:text-[0.95rem] md:text-[1.05rem] lg:text-[1.15rem]">
-            I build fast, modern websites optimized for performance and security
-            that help businesses grow.
-          </p>
-          <button className="group pointer-events-auto relative flex cursor-pointer items-center justify-center overflow-hidden rounded-full bg-secondary px-7 py-5 text-[1.25rem] font-semibold text-default-white">
-            <span className="pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-full">
-              <span
-                id="colored-span"
-                className="block h-full w-full translate-y-full rounded-t-[15rem] bg-tertiary transition-all duration-700 ease-[cubic-bezier(0.77,0,0.175,1)] group-hover:translate-y-0 group-hover:rounded-t-none"
-              />
-            </span>
+          <div className="flex flex-col items-start gap-8">
+            <p className="w-80 text-[0.95rem] leading-tight text-secondary-on-white [word-spacing:0.25em] sm:text-[0.95rem] md:text-[1.05rem] lg:text-[1.15rem]">
+              I build fast, modern websites optimized for performance and
+              security that help businesses grow.
+            </p>
 
-            <span className="relative z-20 block overflow-hidden">
-              <span
-                data-after="CONTACT ↗"
-                className="block after:absolute after:left-0 after:block after:translate-y-0 after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.77,0,0.175,1)] after:content-[attr(data-after)] group-hover:after:-translate-y-full"
-              >
-                <span className="block transition-transform duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] group-hover:-translate-y-full">
-                  CONTACT ↗
+            <div className="animate-fading-up">
+              <button className="group pointer-events-auto relative flex cursor-pointer items-center justify-center overflow-hidden rounded-full bg-secondary px-7 py-5 text-[1.25rem] font-semibold text-default-white">
+                <span className="pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-full">
+                  <span
+                    id="colored-span"
+                    className="block h-full w-full translate-y-full rounded-t-[15rem] bg-tertiary transition-all duration-700 ease-[cubic-bezier(0.77,0,0.175,1)] group-hover:translate-y-0 group-hover:rounded-t-none"
+                  />
                 </span>
-              </span>
-            </span>
-          </button>
+
+                <span className="relative z-20 block overflow-hidden">
+                  <span
+                    data-after="CONTACT ↗"
+                    className="block after:absolute after:left-0 after:block after:translate-y-0 after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.77,0,0.175,1)] after:content-[attr(data-after)] group-hover:after:-translate-y-full"
+                  >
+                    <span className="flex transition-transform duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] group-hover:-translate-y-full">
+                      CONTACT ↗
+                    </span>
+                  </span>
+                </span>
+              </button>
+            </div>
+          </div>
         </div>
         <div className="flex flex-col items-center justify-center">
           <img
