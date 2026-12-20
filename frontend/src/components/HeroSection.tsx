@@ -58,11 +58,11 @@ export default function HeroSection() {
   )
 
   return (
-    <section className="grid min-h-[90dvh] grid-rows-[auto_1fr] md:grid-rows-[30%_70%]">
+    <section className="grid min-h-[88dvh] grid-rows-[auto_1fr] md:grid-rows-[30%_70%]">
       {/* Hero Heading */}
       <h1
         aria-label={NAME}
-        className="font-google flex flex-wrap content-center items-start justify-center gap-x-[0.3em] px-4 py-8 text-[3.25rem] font-semibold tracking-tight text-primary-on-white sm:text-[4.5rem] md:py-0 md:text-[6rem] lg:text-[6.5rem]"
+        className="font-google flex flex-wrap content-center items-start justify-center gap-x-[0.3em] px-4 text-[3.25rem] font-semibold tracking-tight text-primary-on-white sm:text-[4.5rem] md:text-[6rem] lg:text-[6.5rem]"
       >
         {renderWord(FIRST_WORD, "first")}
 
@@ -78,13 +78,40 @@ export default function HeroSection() {
           <img className="w-5 leading-none" src={wideArrow} alt="" />
 
           <div className="flex flex-col items-start gap-7">
-            <p className="w-full max-w-[20rem] font-medium text-[0.9rem] text-secondary-on-white [word-spacing:0.25em] md:text-[1rem] lg:text-[1.1rem] animate-fading-up">
-              I build fast, modern websites optimized for performance and
-              security that help businesses grow.
+            <p className="flex flex-wrap gap-y-1 font-medium text-[0.9rem] text-secondary-on-white md:text-[1rem] lg:text-[1.1rem]">
+              <span className="inline-block mr-2 overflow-hidden">I</span>
+              <span className="inline-block mr-2 overflow-hidden">build</span>
+              <span className="inline-block mr-2 overflow-hidden">sleek,</span>
+              <span className="inline-block mr-2 overflow-hidden">
+                reliable
+              </span>
+              <span className="inline-block mr-2 overflow-hidden">
+                websites
+              </span>
+              <span className="inline-block mr-2 overflow-hidden">for</span>
+              <span className="inline-block mr-2 overflow-hidden">speed</span>
+              <span className="inline-block mr-2 overflow-hidden">and</span>
+              <span className="inline-block mr-2 overflow-hidden">
+                long-term
+              </span>
+              <span className="inline-block mr-2 overflow-hidden">
+                maintainability;
+              </span>
+              <span className="inline-block mr-2 overflow-hidden">
+                available
+              </span>
+              <span className="inline-block mr-2 overflow-hidden">for</span>
+              <span className="inline-block mr-2 overflow-hidden">
+                freelance
+              </span>
+              <span className="inline-block mr-2 overflow-hidden">
+                projects
+              </span>
+              <span className="inline-block overflow-hidden">worldwide.</span>
             </p>
 
             {/* Contact Button */}
-            <div className="animate-fading-up">
+            <div className="animate-fade-up">
               <button
                 type="button"
                 className="group pointer-events-auto relative flex h-fit w-fit items-center justify-center overflow-hidden rounded-full bg-secondary px-7 py-5 text-[1.25rem] font-black uppercase tracking-wide text-default-white"
@@ -121,11 +148,11 @@ export default function HeroSection() {
 
         {/* Right Section */}
         <div className="flex flex-col items-start justify-end p-4 md:items-end">
-          <p className="font-mono leading-none text-secondary-on-white animate-fading-up">
+          <p className="font-mono leading-none text-secondary-on-white animate-fade-up">
             AVAILABLE FOR WORK
           </p>
 
-          <h2 className="font-google text-[3.75rem] leading-none font-semibold text-secondary sm:text-[4.25rem] md:text-[4.75rem] lg:text-[5rem] pb-1">
+          <h2 className="font-google text-[3.75rem] leading-none font-semibold text-secondary sm:text-[4.25rem] md:text-[4.75rem] lg:text-[5rem] pb-1 animate-fade-up">
             {formattedDate()}
           </h2>
         </div>
