@@ -5,6 +5,7 @@ const NAME = "MIRZA ABDUR RAHMAN"
 const [FIRST_WORD, ...REST_WORDS] = NAME.toUpperCase().split(" ")
 const STAGGER_MS = 35
 const INITIAL_DELAY_MS = 1300
+
 const SHORT_MONTHS = [
   "JAN",
   "FEB",
@@ -23,6 +24,7 @@ const SHORT_MONTHS = [
 function formattedDate(date: Date = new Date()): string {
   const month = SHORT_MONTHS[date.getMonth()]
   const year = date.getFullYear().toString().slice(-2)
+
   return `${month}'${year}`
 }
 
@@ -34,6 +36,7 @@ export default function HeroSection() {
       {word.split("").map((char) => {
         const currentIndex = charIndex
         const delay = INITIAL_DELAY_MS + currentIndex * STAGGER_MS
+
         charIndex += 1
 
         return (
@@ -56,6 +59,7 @@ export default function HeroSection() {
 
   return (
     <section className="grid min-h-[90dvh] grid-rows-[auto_1fr] md:grid-rows-[30%_70%]">
+      {/* Hero Heading */}
       <h1
         aria-label={NAME}
         className="font-google flex flex-wrap content-center items-start justify-center gap-x-[0.3em] px-4 py-8 text-[3.25rem] font-semibold tracking-tight text-primary-on-white sm:text-[4.5rem] md:py-0 md:text-[6rem] lg:text-[6.5rem]"
@@ -67,29 +71,38 @@ export default function HeroSection() {
         </span>
       </h1>
 
+      {/* Hero Content */}
       <div className="grid grid-cols-1 gap-10 px-6 py-5 md:grid-cols-3 md:gap-0 md:px-10">
+        {/* Left Section */}
         <div className="flex flex-col items-start justify-center gap-12 md:gap-18">
           <img className="w-5 leading-none" src={wideArrow} alt="" />
+
           <div className="flex flex-col items-start gap-8">
             <p className="w-full max-w-[20rem] font-medium text-[0.95rem] leading-tight text-secondary-on-white [word-spacing:0.25em] md:text-[1.05rem] lg:text-[1.15rem]">
               I build fast, modern websites optimized for performance and
               security that help businesses grow.
             </p>
+
+            {/* Contact Button */}
             <div className="animate-fading-up">
               <button
                 type="button"
-                className="group pointer-events-auto relative flex cursor-pointer items-center justify-center overflow-hidden rounded-full bg-secondary px-7 py-5 text-[1.25rem] font-black text-default-white"
+                className="group pointer-events-auto relative flex h-fit w-fit items-center justify-center overflow-hidden rounded-full bg-secondary px-7 py-5 text-[1.25rem] font-black uppercase tracking-wide text-default-white"
               >
-                <span className="pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-full">
-                  <span className="block h-full w-full translate-y-full rounded-t-[15rem] bg-tertiary transition-all duration-700 ease-[cubic-bezier(0.77,0,0.175,1)] will-change-transform group-hover:translate-y-0 group-hover:rounded-t-none" />
+                {/* Background Fill */}
+                <span className="absolute inset-0 z-10 block overflow-hidden">
+                  <span className="block h-full w-full translate-y-full rounded-t-[15rem] bg-tertiary transition-all duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] group-hover:translate-y-0 group-hover:rounded-none" />
                 </span>
 
-                <span className="relative z-20 block overflow-hidden">
+                {/* Button Text */}
+                <span className="relative z-20 block overflow-hidden transition-all">
                   <span
                     data-after="CONTACT ↗"
-                    className="relative block transition-transform duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] will-change-transform group-hover:-translate-y-full after:absolute after:top-full after:left-0 after:block after:content-[attr(data-after)]"
+                    className="block after:absolute after:left-0 after:block after:translate-y-0 after:transition-all after:duration-500 after:ease-[cubic-bezier(0.77,0,0.175,1)] after:content-[attr(data-after)] group-hover:after:-translate-y-full"
                   >
-                    <span className="flex">CONTACT ↗</span>
+                    <span className="flex transition-all duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] group-hover:-translate-y-full">
+                      CONTACT ↗
+                    </span>
                   </span>
                 </span>
               </button>
@@ -97,6 +110,7 @@ export default function HeroSection() {
           </div>
         </div>
 
+        {/* Center Section */}
         <div className="flex flex-col items-center justify-center">
           <img
             className="w-60 rounded-lg"
@@ -105,10 +119,12 @@ export default function HeroSection() {
           />
         </div>
 
+        {/* Right Section */}
         <div className="flex flex-col items-start justify-end p-4 md:items-end">
           <p className="font-mono leading-none text-secondary-on-white">
             AVAILABLE FOR WORK
           </p>
+
           <h2 className="font-google text-[3.75rem] leading-none font-semibold text-secondary sm:text-[4.25rem] md:text-[4.75rem] lg:text-[5rem]">
             {formattedDate()}
           </h2>
