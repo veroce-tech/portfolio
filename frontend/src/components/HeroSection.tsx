@@ -30,7 +30,7 @@ export default function HeroSection() {
   let charIndex = 0
 
   const renderWord = (word: string, key: string) => (
-    <span key={key} className="inline-flex whitespace-nowrap">
+    <span key={key} className="inline-flex whitespace-nowrap font-google">
       {word.split("").map((char) => {
         const currentIndex = charIndex
         const delay = INITIAL_DELAY_MS + currentIndex * STAGGER_MS
@@ -77,12 +77,9 @@ export default function HeroSection() {
             </p>
 
             <div className="animate-fading-up">
-              <button className="group pointer-events-auto relative flex cursor-pointer items-center justify-center overflow-hidden rounded-full bg-secondary px-7 py-5 text-[1.25rem] font-semibold text-default-white">
+              <button className="group pointer-events-auto relative flex cursor-pointer items-center justify-center overflow-hidden rounded-full bg-secondary px-7 py-5 text-[1.25rem] font-black text-default-white">
                 <span className="pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-full">
-                  <span
-                    id="colored-span"
-                    className="block h-full w-full translate-y-full rounded-t-[15rem] bg-tertiary transition-all duration-700 ease-[cubic-bezier(0.77,0,0.175,1)] group-hover:translate-y-0 group-hover:rounded-t-none"
-                  />
+                  <span className="block h-full w-full translate-y-full rounded-t-[15rem] bg-tertiary transition-all duration-700 ease-[cubic-bezier(0.77,0,0.175,1)] group-hover:translate-y-0 group-hover:rounded-t-none" />
                 </span>
 
                 <span className="relative z-20 block overflow-hidden">
@@ -111,7 +108,7 @@ export default function HeroSection() {
           <p className="font-mono leading-none text-secondary-on-white">
             AVAILABLE FOR WORK
           </p>
-          <h2 className="text-[3.75rem] leading-none font-semibold text-secondary sm:text-[4.25rem] md:text-[4.75rem] lg:text-[5rem]">
+          <h2 className="text-[3.75rem] leading-none font-semibold text-secondary sm:text-[4.25rem] md:text-[4.75rem] lg:text-[5rem] font-google">
             {formattedDate()}
           </h2>
         </div>
