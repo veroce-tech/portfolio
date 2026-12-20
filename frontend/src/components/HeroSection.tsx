@@ -74,11 +74,11 @@ export default function HeroSection() {
       {/* Hero Content */}
       <div className="grid grid-cols-1 gap-10 px-6 py-5 md:grid-cols-3 md:gap-0 md:px-10">
         {/* Left Section */}
-        <div className="flex flex-col items-start justify-center gap-12 md:gap-18">
+        <div className="flex flex-col items-start justify-center gap-14 md:gap-18">
           <img className="w-5 leading-none" src={wideArrow} alt="" />
 
-          <div className="flex flex-col items-start gap-8">
-            <p className="w-full max-w-[20rem] font-medium text-[0.95rem] leading-tight text-secondary-on-white [word-spacing:0.25em] md:text-[1.05rem] lg:text-[1.15rem]">
+          <div className="flex flex-col items-start gap-7">
+            <p className="w-full max-w-[20rem] font-medium text-[0.9rem] text-secondary-on-white [word-spacing:0.25em] md:text-[1rem] lg:text-[1.1rem] animate-fading-up">
               I build fast, modern websites optimized for performance and
               security that help businesses grow.
             </p>
@@ -121,11 +121,11 @@ export default function HeroSection() {
 
         {/* Right Section */}
         <div className="flex flex-col items-start justify-end p-4 md:items-end">
-          <p className="font-mono leading-none text-secondary-on-white">
+          <p className="font-mono leading-none text-secondary-on-white animate-fading-up">
             AVAILABLE FOR WORK
           </p>
 
-          <h2 className="font-google text-[3.75rem] leading-none font-semibold text-secondary sm:text-[4.25rem] md:text-[4.75rem] lg:text-[5rem]">
+          <h2 className="font-google text-[3.75rem] leading-none font-semibold text-secondary sm:text-[4.25rem] md:text-[4.75rem] lg:text-[5rem] pb-1">
             {formattedDate()}
           </h2>
         </div>
