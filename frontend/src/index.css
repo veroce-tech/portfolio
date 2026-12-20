@@ -67,7 +67,7 @@
   --animate-curtain-up: curtain-up 1.4s cubic-bezier(0.25, 0.6, 0.5, 1) 250ms
     forwards;
   --animate-fade-in: fade-in 0.5s ease-out 1.6s both;
-  --animate-fading-up: fading-up 0.7s cubic-bezier(0.5, 0.9, 0.1, 1) forwards;
+  --animate-fading-up: fading-up 0.7s cubic-bezier(0.5, 0.9, 0.1, 1) both;
   --animate-letter-reveal: letter-reveal 0.7s cubic-bezier(0.5, 0.9, 0.1, 1)
     both;
 
@@ -105,7 +105,7 @@
     }
     100% {
       opacity: 1;
-      transform: translate3d(0, -50%, 0);
+      transform: translate3d(0, 0, 0);
     }
   }
 }

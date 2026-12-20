@@ -30,7 +30,7 @@ export default function HeroSection() {
   let charIndex = 0
 
   const renderWord = (word: string, key: string) => (
-    <span key={key} className="inline-flex whitespace-nowrap font-google">
+    <span key={key} className="inline-flex whitespace-nowrap">
       {word.split("").map((char) => {
         const currentIndex = charIndex
         const delay = INITIAL_DELAY_MS + currentIndex * STAGGER_MS
@@ -55,10 +55,10 @@ export default function HeroSection() {
   )
 
   return (
-    <section className="grid min-h-[90dvh] grid-rows-[30%_70%]">
+    <section className="grid min-h-[90dvh] grid-rows-[auto_1fr] md:grid-rows-[30%_70%]">
       <h1
         aria-label={NAME}
-        className="font-manrope flex flex-wrap content-center place-items-start justify-center gap-x-[0.3em] text-[5.5rem] font-semibold tracking-tight text-primary-on-white sm:text-[5.5rem] md:text-[6rem] lg:text-[6.5rem]"
+        className="font-google flex flex-wrap content-center items-start justify-center gap-x-[0.3em] px-4 py-8 text-[3.25rem] font-semibold tracking-tight text-primary-on-white sm:text-[4.5rem] md:py-0 md:text-[6rem] lg:text-[6.5rem]"
       >
         {renderWord(FIRST_WORD, "first")}
 
@@ -67,48 +67,49 @@ export default function HeroSection() {
         </span>
       </h1>
 
-      <div className="grid grid-cols-3 px-10 py-5">
-        <div className="flex flex-col items-start justify-center gap-18">
+      <div className="grid grid-cols-1 gap-10 px-6 py-5 md:grid-cols-3 md:gap-0 md:px-10">
+        <div className="flex flex-col items-start justify-center gap-12 md:gap-18">
           <img className="w-5 leading-none" src={wideArrow} alt="" />
           <div className="flex flex-col items-start gap-8">
-            <p className="w-80 text-[0.95rem] leading-tight text-secondary-on-white [word-spacing:0.25em] sm:text-[0.95rem] md:text-[1.05rem] lg:text-[1.15rem]">
+            <p className="w-full max-w-[20rem] font-medium text-[0.95rem] leading-tight text-secondary-on-white [word-spacing:0.25em] md:text-[1.05rem] lg:text-[1.15rem]">
               I build fast, modern websites optimized for performance and
               security that help businesses grow.
             </p>
-
             <div className="animate-fading-up">
-              <button className="group pointer-events-auto relative flex cursor-pointer items-center justify-center overflow-hidden rounded-full bg-secondary px-7 py-5 text-[1.25rem] font-black text-default-white">
+              <button
+                type="button"
+                className="group pointer-events-auto relative flex cursor-pointer items-center justify-center overflow-hidden rounded-full bg-secondary px-7 py-5 text-[1.25rem] font-black text-default-white"
+              >
                 <span className="pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-full">
-                  <span className="block h-full w-full translate-y-full rounded-t-[15rem] bg-tertiary transition-all duration-700 ease-[cubic-bezier(0.77,0,0.175,1)] group-hover:translate-y-0 group-hover:rounded-t-none" />
+                  <span className="block h-full w-full translate-y-full rounded-t-[15rem] bg-tertiary transition-all duration-700 ease-[cubic-bezier(0.77,0,0.175,1)] will-change-transform group-hover:translate-y-0 group-hover:rounded-t-none" />
                 </span>
 
                 <span className="relative z-20 block overflow-hidden">
                   <span
                     data-after="CONTACT ↗"
-                    className="block after:absolute after:left-0 after:block after:translate-y-0 after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.77,0,0.175,1)] after:content-[attr(data-after)] group-hover:after:-translate-y-full"
+                    className="relative block transition-transform duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] will-change-transform group-hover:-translate-y-full after:absolute after:top-full after:left-0 after:block after:content-[attr(data-after)]"
                   >
-                    <span className="flex transition-transform duration-500 ease-[cubic-bezier(0.77,0,0.175,1)] group-hover:-translate-y-full">
-                      CONTACT ↗
-                    </span>
+                    <span className="flex">CONTACT ↗</span>
                   </span>
                 </span>
               </button>
             </div>
           </div>
         </div>
+
         <div className="flex flex-col items-center justify-center">
           <img
             className="w-60 rounded-lg"
             src={blackImage}
-            alt="black-white art"
+            alt="Monochrome editorial artwork"
           />
         </div>
 
-        <div className="flex flex-col items-end justify-end p-4">
+        <div className="flex flex-col items-start justify-end p-4 md:items-end">
           <p className="font-mono leading-none text-secondary-on-white">
             AVAILABLE FOR WORK
           </p>
-          <h2 className="text-[3.75rem] leading-none font-semibold text-secondary sm:text-[4.25rem] md:text-[4.75rem] lg:text-[5rem] font-google">
+          <h2 className="font-google text-[3.75rem] leading-none font-semibold text-secondary sm:text-[4.25rem] md:text-[4.75rem] lg:text-[5rem]">
             {formattedDate()}
           </h2>
         </div>
