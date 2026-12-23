@@ -79,42 +79,58 @@ export default function HeroSection() {
 
           <div className="flex flex-col items-start gap-7">
             <p className="flex flex-wrap gap-y-1 font-medium text-[0.9rem] text-secondary-on-white md:text-[1rem] lg:text-[1.1rem]">
-              <span className="inline-block mr-2 overflow-hidden">I</span>
-              <span className="inline-block mr-2 overflow-hidden">build</span>
-              <span className="inline-block mr-2 overflow-hidden">sleek,</span>
-              <span className="inline-block mr-2 overflow-hidden">
+              <span className="inline-block mr-2 animate-fade-up overflow-hidden">
+                I
+              </span>
+              <span className="inline-block mr-2 animate-fade-up overflow-hidden">
+                build
+              </span>
+              <span className="inline-block mr-2 animate-fade-up overflow-hidden">
+                sleek,
+              </span>
+              <span className="inline-block mr-2 animate-fade-up overflow-hidden">
                 reliable
               </span>
-              <span className="inline-block mr-2 overflow-hidden">
+              <span className="inline-block mr-2 animate-fade-up overflow-hidden">
                 websites
               </span>
-              <span className="inline-block mr-2 overflow-hidden">for</span>
-              <span className="inline-block mr-2 overflow-hidden">speed</span>
-              <span className="inline-block mr-2 overflow-hidden">and</span>
-              <span className="inline-block mr-2 overflow-hidden">
+              <span className="inline-block mr-2 animate-fade-up overflow-hidden">
+                for
+              </span>
+              <span className="inline-block mr-2 animate-fade-up overflow-hidden">
+                speed
+              </span>
+              <span className="inline-block mr-2 animate-fade-up overflow-hidden">
+                and
+              </span>
+              <span className="inline-block mr-2 animate-fade-up overflow-hidden">
                 long-term
               </span>
-              <span className="inline-block mr-2 overflow-hidden">
+              <span className="inline-block mr-2 animate-fade-up overflow-hidden">
                 maintainability;
               </span>
-              <span className="inline-block mr-2 overflow-hidden">
+              <span className="inline-block mr-2 animate-fade-up overflow-hidden">
                 available
               </span>
-              <span className="inline-block mr-2 overflow-hidden">for</span>
-              <span className="inline-block mr-2 overflow-hidden">
+              <span className="inline-block mr-2 animate-fade-up overflow-hidden">
+                for
+              </span>
+              <span className="inline-block mr-2 animate-fade-up overflow-hidden">
                 freelance
               </span>
-              <span className="inline-block mr-2 overflow-hidden">
+              <span className="inline-block mr-2 animate-fade-up overflow-hidden">
                 projects
               </span>
-              <span className="inline-block overflow-hidden">worldwide.</span>
+              <span className="inline-block animate-fade-up overflow-hidden">
+                worldwide.
+              </span>
             </p>
 
             {/* Contact Button */}
             <div className="animate-fade-up">
               <button
                 type="button"
-                className="group pointer-events-auto relative flex h-fit w-fit items-center justify-center overflow-hidden rounded-full bg-secondary px-7 py-5 text-[1.25rem] font-black uppercase tracking-wide text-default-white"
+                className="group pointer-events-auto relative flex h-fit w-fit items-center justify-center overflow-hidden rounded-full bg-secondary px-7 py-5 text-[1.25rem] font-black uppercase tracking-wide text-default-white cursor-pointer"
               >
                 {/* Background Fill */}
                 <span className="absolute inset-0 z-10 block overflow-hidden">
