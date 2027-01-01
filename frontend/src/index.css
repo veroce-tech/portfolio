@@ -9,16 +9,8 @@
 }
 
 @font-face {
-  font-family: "Inter";
-  src: url("/fonts/Inter-VariableFont_opsz,wght.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Inter";
-  src: url("/fonts/Inter-Italic-VariableFont_opsz,wght.ttf") format("truetype");
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-VariableFont_wght.ttf");
   font-style: italic;
   font-weight: 100 900;
   font-display: swap;
@@ -48,98 +40,19 @@
   font-display: swap;
 }
 
-@theme {
-  /* Fonts */
-  --font-manrope: "Manrope", system-ui, -apple-system, sans-serif;
-  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
-  --font-google: "Google Sans Flex", system-ui, -apple-system, sans-serif;
-  --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, monospace;
-
-  /* Colors */
-  --color-default-white: #e7e7e2;
-  --color-default-black: #111110;
-
-  --color-primary: #121210;
-  --color-secondary: #3c3a36;
-  --color-tertiary: #858772;
-
-  /* Font Colors */
-  --color-primary-on-white: #111110;
-  --color-secondary-on-white: #686868;
-
-  --color-text-primary: #d7d5ce;
-  --color-text-secondary: #a6a49e;
-  --color-text-tertiary: #6e6c67;
-
-  /* Animations */
-  --animate-curtain-up: curtain-up 1.4s cubic-bezier(0.25, 0.6, 0.5, 1) 250ms
-    forwards;
-  --animate-fade-in: fade-in 0.5s ease-out 1.6s both;
-  --animate-fade-up: fade-up 0.7s ease-out 1400ms both;
-  --animate-letter-reveal: letter-reveal 0.7s cubic-bezier(0.5, 0.9, 0.1, 1)
-    both;
-
-  @keyframes curtain-up {
-    0% {
-      transform: translateY(0%);
-    }
-    100% {
-      transform: translateY(-100%);
-    }
-  }
-
-  @keyframes fade-in {
-    0% {
-      opacity: 0;
-    }
-    100% {
-      opacity: 1;
-    }
-  }
-
-  @keyframes letter-reveal {
-    0% {
-      transform: translateY(100%);
-    }
-    100% {
-      transform: translateY(0%);
-    }
-  }
-
-  @keyframes fade-up {
-    0% {
-      opacity: 0;
-      transform: translateY(50%);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0%);
-    }
-  }
-
-  @keyframes slide-up {
-    0% {
-      transform: translateY(50%);
-    }
-    100% {
-      transform: translateY(0%);
-    }
-  }
-}
-
 @layer base {
   html,
   body,
   #root {
     min-height: 100dvh;
     margin: 0;
+    padding: 0;
     scroll-behavior: smooth;
     background-color: var(--color-default-white);
   }
 
   body {
     font-family: var(--font-manrope);
-    letter-spacing: -0.02rem;
     font-optical-sizing: auto;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
